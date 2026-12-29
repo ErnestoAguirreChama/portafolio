@@ -266,23 +266,25 @@ addEventListener('load',function(){ScrollTrigger.refresh();onScroll()});
     if (!silent && em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { status.textContent = 'Revisá tu email.'; return Promise.resolve(false); }
     var key = n + '|' + em + '|' + picks.join(',') + '|' + m;
     if (key === lastSent) { if (!silent) status.textContent = 'Ya recibí tu mensaje. ¡Gracias!'; return Promise.resolve(true); }
-    var data = { _subject: 'Nueva consulta desde tu portafolio' + (n ? ' – ' + n : ''), _template: 'table', _captcha: 'false',
-      nombre: n || '(sin nombre)', email: em || '(no dejó email)', busca: picks.join(', ') || '(no eligió)', mensaje: m || '(sin mensaje)' };
-    if (em) data._replyto = em;
+    /* Web3Forms manda la consulta por email. La clave es pública: solo sirve para escribirle a Ernesto. */
+    var data = { access_key: '49dcf194-9a8c-4f29-b1eb-451a4a3fd346', from_name: 'Portafolio de Ernesto',
+      subject: 'Nueva consulta desde tu portafolio' + (n ? ': ' + n : ''),
+      Nombre: n || '(sin nombre)', Email: em || '(no dejó email)', Busca: picks.join(', ') || '(no eligió)', Mensaje: m || '(sin mensaje)' };
+    if (em) data.replyto = em;
     if (!silent) { sendBtn.disabled = true; status.textContent = 'Enviando…'; }
     var ctrl = window.AbortController ? new AbortController() : null;
-    if (ctrl) setTimeout(function(){ ctrl.abort(); }, 12000);
-    return fetch('https://formsubmit.co/ajax/aguirreernesto2001@gmail.com', {
-      method: 'POST', signal: ctrl ? ctrl.signal : undefined, headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data)
-    }).then(function(r){ return r.json(); }).then(function(j){
-      var ok = j && (j.success === true || j.success === 'true');
-      if (ok) lastSent = key;
-      if (!silent) status.textContent = ok ? '¡Listo! Te respondo a la brevedad.' : 'No se pudo enviar. Probá por WhatsApp.';
-      return ok;
-    }).catch(function(e){
-      if (e && e.name === 'AbortError') { lastSent = key; if (!silent) status.textContent = '¡Gracias! Tu mensaje está en camino. Si es urgente, escribime por WhatsApp.'; return true; }
-      if (!silent) status.textContent = 'No se pudo enviar. Probá por WhatsApp.'; return false; })
-      .finally(function(){ sendBtn.disabled = false; });
+    var timer = ctrl && setTimeout(function(){ ctrl.abort(); }, 20000);
+    /* Solo se confirma si el servicio confirma: si tarda o falla, se avisa y se ofrece WhatsApp. */
+    return fetch('https://api.web3forms.com/submit', {
+      method: 'POST', keepalive: true, signal: ctrl ? ctrl.signal : undefined, headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data)
+    }).then(function(r){ return r.json().then(function(j){ return r.ok && j.success === true; }); })
+      .catch(function(){ return false; })
+      .then(function(ok){
+        clearTimeout(timer);
+        if (ok) lastSent = key;
+        if (!silent) { sendBtn.disabled = false; status.textContent = ok ? '¡Listo! Te respondo a la brevedad.' : 'No se pudo enviar el email. Tocá "Abrir WhatsApp con el mensaje": ya lleva lo que escribiste.'; }
+        return ok;
+      });
   }
   form.addEventListener('submit', function(e){ e.preventDefault(); sendMail(false); });
   wa.addEventListener('click', function(){ sendMail(true); });
