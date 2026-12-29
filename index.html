@@ -64,7 +64,7 @@ header.nav{position:sticky;top:env(safe-area-inset-top, 0px);z-index:5;backgroun
 .nav nav{display:flex;gap:22px;font-size:.95rem}
 .nav nav a{text-decoration:none;color:var(--muted)}
 .nav nav a:hover{color:var(--ink)}
-@media (max-width:820px){.nav nav{display:none}}
+@media (max-width:899px){.nav nav{display:none}}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font:600 .98rem/1 var(--f-body);text-decoration:none;border:1px solid transparent;cursor:pointer}
 .btn-primary{background:var(--accent);color:var(--accent-ink)}
 .btn-primary:hover{filter:brightness(1.08)}
@@ -122,6 +122,16 @@ h1 em{font-style:normal;color:var(--accent)}
 .proj ul b{color:var(--ink);font-weight:600}
 .proj-link{font-weight:600;color:var(--accent);text-decoration:none}
 .proj-link:hover{text-decoration:underline}
+
+/* excel sample */
+.sample{display:grid;gap:28px}
+.sample-img{display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#F3F4F6}
+.sample-img img{width:100%;height:auto;display:block}
+.sample-foot{display:grid;grid-template-columns:1.3fr 1fr;gap:24px 40px;align-items:start}
+.sample-foot > div{display:grid;gap:14px}
+.sample-foot ul{margin:0;padding-left:1.1em;display:grid;gap:6px;color:var(--muted)}
+.sample-foot ul b{color:var(--ink);font-weight:600}
+@media (max-width:820px){.sample-foot{grid-template-columns:1fr}}
 
 /* services */
 .services{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
@@ -189,6 +199,7 @@ footer a{color:var(--muted)}
     <a class="brand" href="#inicio"><i aria-hidden="true"></i>Ernesto Aguirre</a>
     <nav aria-label="Secciones">
       <a href="#proyectos">Proyectos</a>
+      <a href="#excel">Excel</a>
       <a href="#servicios">Qué hago</a>
       <a href="#como-trabajo">Cómo trabajo</a>
       <a href="#experiencia">Experiencia</a>
@@ -299,6 +310,31 @@ footer a{color:var(--muted)}
   </div>
 </section>
 
+<section id="excel">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Muestra de Excel</p>
+      <h2>Un tablero para seguir ventas y cobros</h2>
+      <p class="lead">Es un ejemplo con datos inventados, no el trabajo de un cliente. Muestra cómo ordeno una planilla para que se entienda de un vistazo.</p>
+    </div>
+    <div class="sample">
+      <a class="sample-img" href="img/tablero-excel.webp" target="_blank" rel="noopener"><img src="img/tablero-excel.webp" width="1835" height="1334" loading="lazy" alt="Tablero de ventas en Excel con datos inventados: ventas, cumplimiento del objetivo, pedidos, ticket promedio y deuda vencida, gráficos por mes y por categoría, ranking de vendedores y estado de los cobros"></a>
+      <div class="sample-foot">
+        <ul>
+          <li><b>Filtros por mes y zona</b>: elegís una opción y se actualizan los números, las tablas y los gráficos.</li>
+          <li><b>Ventas contra objetivo</b>, con ranking de vendedores y alertas de color.</li>
+          <li><b>Control de cobros</b>: separa lo cobrado, lo pendiente y lo vencido.</li>
+          <li><b>Carga ordenada</b>, con listas desplegables y controles que avisan si un total no cierra.</li>
+        </ul>
+        <div>
+          <div class="where"><span class="tag">Datos inventados</span><span class="tag">SUMIFS</span><span class="tag">INDEX + MATCH</span><span class="tag">Gráficos</span><span class="tag">Formato condicional</span></div>
+          <div class="ctas"><a class="btn btn-primary" href="archivos/tablero-ventas-ejemplo.xlsx" download>Descargar el Excel</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="servicios">
   <div class="wrap">
     <div class="sec-head">
@@ -367,7 +403,7 @@ footer a{color:var(--muted)}
       <tr><th scope="row">Modalidad</th><td>Remoto, tiempo completo o por contrato</td></tr>
       <tr><th scope="row">Zona horaria</th><td>GMT-3 (Argentina), con experiencia en horarios de EE. UU.</td></tr>
       <tr><th scope="row">Idiomas</th><td>Español nativo · Inglés básico</td></tr>
-      <tr><th scope="row">Herramientas</th><td>Node.js, React, Supabase, Vercel, Playwright, Discord, Google Sheets, ReadyMode, GoHighLevel, CRM</td></tr>
+      <tr><th scope="row">Herramientas</th><td>Node.js, React, Supabase, Vercel, Playwright, Discord, Excel, Google Sheets, ReadyMode, GoHighLevel, CRM</td></tr>
       <tr><th scope="row">Disponible</th><td>Desde ahora</td></tr>
     </table>
   </div>
