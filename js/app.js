@@ -256,21 +256,27 @@ addEventListener('load',function(){ScrollTrigger.refresh();onScroll()});
   }
   document.getElementById('form').addEventListener('input', build);
   var form = document.getElementById('form'), status = document.getElementById('form-status'), sendBtn = document.getElementById('send');
-  var lastSent = '';
+  var lastSent = '', emBox = document.getElementById('f-email'), emErr = document.getElementById('f-err');
+  emBox.addEventListener('input', function(){ emBox.removeAttribute('aria-invalid'); emErr.textContent = ''; });
   function sendMail(silent){
     var n = document.getElementById('f-nombre').value.trim();
     var em = document.getElementById('f-email').value.trim();
     var m = document.getElementById('f-msg').value.trim();
     var picks = Array.prototype.slice.call(document.querySelectorAll('fieldset input:checked')).map(function(i){return i.value});
     if (!m && !picks.length) { if (!silent) status.textContent = 'Escribí un mensaje o elegí qué buscás.'; return Promise.resolve(false); }
-    if (!silent && em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { status.textContent = 'Revisá tu email.'; return Promise.resolve(false); }
+    var esEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em), esTel = /^[+\d\s().-]+$/.test(em) && em.replace(/\D/g, '').length >= 8;
+    if (!silent && !esEmail && !esTel) {
+      status.textContent = '';
+      emErr.textContent = em ? 'Revisá tu email o WhatsApp: parece incompleto.' : 'Dejame tu email o tu WhatsApp para poder responderte.';
+      emBox.setAttribute('aria-invalid', 'true'); emBox.focus({ preventScroll: true }); emBox.scrollIntoView({ block: 'center' }); return Promise.resolve(false);
+    }
     var key = n + '|' + em + '|' + picks.join(',') + '|' + m;
     if (key === lastSent) { if (!silent) status.textContent = 'Ya recibí tu mensaje. ¡Gracias!'; return Promise.resolve(true); }
     /* Web3Forms manda la consulta por email. La clave es pública: solo sirve para escribirle a Ernesto. */
     var data = { access_key: '49dcf194-9a8c-4f29-b1eb-451a4a3fd346', from_name: 'Portafolio de Ernesto',
       subject: 'Nueva consulta desde tu portafolio' + (n ? ': ' + n : ''),
-      Nombre: n || '(sin nombre)', Email: em || '(no dejó email)', Busca: picks.join(', ') || '(no eligió)', Mensaje: m || '(sin mensaje)' };
-    if (em) data.replyto = em;
+      Nombre: n || '(sin nombre)', Contacto: em || '(escribió por WhatsApp)', Busca: picks.join(', ') || '(no eligió)', Mensaje: m || '(sin mensaje)' };
+    if (esEmail) data.replyto = em;
     if (!silent) { sendBtn.disabled = true; status.textContent = 'Enviando…'; }
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = ctrl && setTimeout(function(){ ctrl.abort(); }, 20000);

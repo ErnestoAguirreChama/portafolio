@@ -270,9 +270,11 @@ html:not(.motion) .track svg{margin:40px 0}
 .contact .lead{grid-column:1/-1;max-width:60ch;font-size:clamp(1.1rem,1.5vw,2rem);margin-top:calc(var(--g)*-.6)}
 form{display:grid;gap:clamp(20px,2vw,36px)}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:inherit}
-label.f{display:grid;gap:4px;font-weight:600}
+label.f{display:grid;align-content:start;gap:4px;font-weight:600}
 .f input,.f textarea{font:400 clamp(1.1rem,1.3vw,1.6rem)/1.4 var(--text);color:#fff;background:transparent;border:0;border-bottom:2px solid #6E79B8;border-radius:0;padding:12px 0;width:100%;transition:border-color .2s}
 .f input:focus,.f textarea:focus{outline:0;border-color:var(--mint);box-shadow:0 2px 0 var(--mint)}
+.f input[aria-invalid=true]{border-color:var(--amber);box-shadow:0 2px 0 var(--amber)}
+.err{font-weight:400;color:var(--amber)}.err:empty{display:none}
 ::placeholder{color:#9AA5DA;opacity:1}
 textarea{min-height:120px;resize:vertical}
 fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
